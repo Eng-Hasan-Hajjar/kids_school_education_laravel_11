@@ -1,34 +1,85 @@
 @extends('admin.layouts.app')
 
 @section('content')
-    <div class="container">
-        <h1>{{ $question->Question_Text }}</h1>
-        <div class="card">
-            <div class="card-body">
-                <p><strong>Quiz:</strong> {{ $question->quiz->Quiz_Title ?? 'N/A' }}</p>
-                <p><strong>Question Text:</strong> {{ $question->Question_Text }}</p>
-                <p><strong>Sound:</strong> 
-                    @if($question->sound)
-                        <audio controls>
+<div class="container" dir="rtl">
+
+    <h1 class="text-right">{{ $question->Question_Text }}</h1>
+
+    <div class="card">
+
+        <div class="card-body text-right">
+
+            <!-- Quiz -->
+            <p>
+                <strong>الاختبار:</strong>
+                {{ $question->quiz->Quiz_Title ?? 'غير متوفر' }}
+            </p>
+
+            <!-- Question Text -->
+            <p>
+                <strong>نص السؤال:</strong>
+                {{ $question->Question_Text }}
+            </p>
+
+            <!-- Sound -->
+            <p>
+                <strong>الصوت:</strong>
+
+                @if($question->sound)
+                    <div class="mt-2">
+                        <audio controls style="width: 100%;">
                             <source src="{{ asset($question->sound) }}" type="audio/mpeg">
-                            Your browser does not support the audio element.
+                            متصفحك لا يدعم تشغيل الصوت
                         </audio>
-                    @else 
-                        N/A 
-                    @endif
-                </p>
-                <p><strong>Image:</strong> 
-                    @if($question->image)
-                        <img src="{{ asset($question->image) }}" width="300" alt="Image">
-                    @else 
-                        N/A 
-                    @endif
-                </p>
-                <p><strong>Created At:</strong> {{ $question->created_at->format('d/m/Y H:i') }}</p>
-                <p><strong>Updated At:</strong> {{ $question->updated_at->format('d/m/Y H:i') }}</p>
-            </div>
+                    </div>
+                @else
+                    <span class="text-muted">غير متوفر</span>
+                @endif
+            </p>
+
+            <!-- Image -->
+            <p>
+                <strong>الصورة:</strong>
+
+                @if($question->image)
+                    <div class="mt-2">
+                        <img src="{{ asset($question->image) }}"
+                             width="300"
+                             class="img-thumbnail"
+                             alt="صورة السؤال">
+                    </div>
+                @else
+                    <span class="text-muted">غير متوفر</span>
+                @endif
+            </p>
+
+            <!-- Dates -->
+            <p>
+                <strong>تاريخ الإنشاء:</strong>
+                {{ $question->created_at->format('d/m/Y H:i') }}
+            </p>
+
+            <p>
+                <strong>آخر تحديث:</strong>
+                {{ $question->updated_at->format('d/m/Y H:i') }}
+            </p>
+
         </div>
-        <a href="{{ route('questions.edit', $question->id) }}" class="btn btn-warning mt-3">Edit</a>
-        <a href="{{ route('questions.index') }}" class="btn btn-secondary mt-3">Back to Questions</a>
+
     </div>
+
+    <!-- Buttons -->
+    <div class="mt-3 text-right">
+
+        <a href="{{ route('questions.edit', $question->id) }}" class="btn btn-warning ml-1">
+            تعديل
+        </a>
+
+        <a href="{{ route('questions.index') }}" class="btn btn-secondary">
+            العودة إلى الأسئلة
+        </a>
+
+    </div>
+
+</div>
 @endsection

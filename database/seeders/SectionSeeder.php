@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\Section;
 use Illuminate\Database\Seeder;
-use Faker\Factory as Faker;
 
 class SectionSeeder extends Seeder
 {
@@ -13,28 +12,39 @@ class SectionSeeder extends Seeder
      */
     public function run(): void
     {
-        $faker = Faker::create();
         $sections = [
-            ['title' => 'Mathematics', 'description' => 'Learn basic math skills like counting, addition, and subtraction.'],
-            ['title' => 'English', 'description' => 'Improve reading, writing, and speaking in English.'],
-            ['title' => 'Science', 'description' => 'Explore the wonders of science through fun experiments.'],
-            ['title' => 'Art', 'description' => 'Unleash creativity with drawing and crafts.'],
-            ['title' => 'Music', 'description' => 'Discover musical instruments and rhythms.'],
+            [
+                'Section_Title' => 'اللغة العربية',
+                'Section_Description' => 'تعلم حروف الهجاء، القراءة، الكتابة، والنحو المبسط للأطفال',
+            ],
+            [
+                'Section_Title' => 'الرياضيات',
+                'Section_Description' => 'تعلم الأعداد، العمليات الحسابية، الأشكال الهندسية، والقياس',
+            ],
+            [
+                'Section_Title' => 'العلوم',
+                'Section_Description' => 'استكشاف جسم الإنسان، الحيوانات، النباتات، والظواهر الطبيعية',
+            ],
+            [
+                'Section_Title' => 'اللغة الإنجليزية',
+                'Section_Description' => 'Learning English letters, words, and basic conversations for kids',
+            ],
+            [
+                'Section_Title' => 'اللغة الفرنسية',
+                'Section_Description' => 'Apprendre les lettres françaises, les mots et les conversations de base',
+            ],
+            [
+                'Section_Title' => 'التربية الإسلامية',
+                'Section_Description' => 'تعلم السور القصيرة، الأدعية، والآداب الإسلامية للأطفال',
+            ],
+            [
+                'Section_Title' => 'الفنون والإبداع',
+                'Section_Description' => 'تعلم الرسم، التلوين، الأشغال اليدوية، وتنمية المهارات الإبداعية',
+            ],
         ];
 
         foreach ($sections as $section) {
-            Section::create([
-                'Section_Title' => $section['title'],
-                'Section_Description' => $section['description'],
-            ]);
-        }
-
-        // Additional random sections
-        for ($i = 0; $i < 5; $i++) {
-            Section::create([
-                'Section_Title' => $faker->words(2, true),
-                'Section_Description' => $faker->sentence,
-            ]);
+            Section::create($section);
         }
     }
 }

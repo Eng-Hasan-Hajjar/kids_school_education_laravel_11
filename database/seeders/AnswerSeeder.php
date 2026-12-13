@@ -13,6 +13,8 @@ class AnswerSeeder extends Seeder
      */
     public function run(): void
     {
+
+    
         $questions = Question::all();
 
         foreach ($questions as $question) {
